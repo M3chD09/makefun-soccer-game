@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Striker Rush is a 90-second 1v1 soccer game with a chargeable Power Shot and a goal streak."
+    />
+    <title>Striker Rush</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="brand-block">
+          <p class="eyebrow">A 90-second soccer game</p>
+          <h1>Striker Rush</h1>
+          <p class="tagline">Beat the CPU. Charge the shot. Keep the streak alive.</p>
+        </div>
+        <div class="best-chip" aria-label="Best points">
+          <span>Best points</span>
+          <strong id="best-top">—</strong>
+        </div>
+      </header>
+
+      <section id="hud" class="hud" aria-label="Match statistics" hidden>
+        <div class="hud-stat hud-score">
+          <span class="hud-label">You — CPU</span>
+          <strong id="hud-score">0 – 0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Time</span>
+          <strong id="hud-time">1:30</strong>
+        </div>
+        <div class="hud-stat hud-streak">
+          <span class="hud-label">Streak</span>
+          <strong id="hud-streak">x0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Points</span>
+          <strong id="hud-points">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Shots</span>
+          <strong id="hud-shots">0</strong>
+        </div>
+      </section>
+
+      <main>
+        <section id="screen-start" class="screen start-screen" aria-labelledby="start-heading">
+          <div class="start-copy">
+            <p class="kicker">Ninety seconds. One striker. One ball.</p>
+            <h2 id="start-heading">CHARGE. AIM. RELEASE. SCORE.</h2>
+            <p class="lead">
+              Every goal makes your next goal worth more. But concede once,
+              and your streak is gone.
+            </p>
+            <p class="lead lead-strong">90 SECONDS. BEAT THE CPU. BUILD YOUR STREAK.</p>
+            <button id="start-btn" class="button button-primary button-large" type="button">
+              Kick off
+            </button>
+            <p class="key-note">Press Space or click Kick off.</p>
+          </div>
+
+          <section class="how-to" aria-labelledby="how-to-heading">
+            <div class="panel-heading">
+              <p class="eyebrow">How to play</p>
+              <h2 id="how-to-heading">90 seconds, most goals wins</h2>
+            </div>
+            <ol class="rules-list">
+              <li><strong>01 Dribble:</strong> move into position — WASD, arrows, or drag on the pitch.</li>
+              <li><strong>02 Charge:</strong> hold Space (or the Shoot button) to charge the Power Shot.</li>
+              <li><strong>03 Strike:</strong> release to shoot at the far corner, away from the goalkeeper.</li>
+            </ol>
+            <div class="twist-strip">
+              <strong>The streak rule:</strong> every goal multiplies your points
+              (100 × streak). Concede, and your streak resets.
+            </div>
+          </section>
+        </section>
+
+        <section id="screen-play" class="screen play-screen" aria-labelledby="play-heading" hidden>
+          <h2 id="play-heading" class="sr-only">Match in progress</h2>
+          <div class="play-wrap">
+            <canvas id="pitch" width="960" height="600" aria-label="Soccer pitch"></canvas>
+          </div>
+          <div class="play-controls">
+            <button id="shoot-btn" class="button button-primary" type="button">Shoot (hold)</button>
+            <button id="pause-btn" class="button button-ghost" type="button">Pause</button>
+            <p class="play-hint">Move: WASD / arrows / drag · Shoot: hold Space, release to fire</p>
+          </div>
+        </section>
+
+        <section id="screen-paused" class="screen center-screen" aria-labelledby="paused-heading" hidden>
+          <p class="kicker">Take a breath</p>
+          <h2 id="paused-heading">Match paused</h2>
+          <p class="lead">The ball and the clock are frozen. Resume when you are ready.</p>
+          <div class="center-actions">
+            <button id="resume-btn" class="button button-primary button-large" type="button">Resume match</button>
+            <button id="pause-new-game-btn" class="button button-ghost" type="button">New Match</button>
+          </div>
+          <p class="key-note">Press Esc or P to resume.</p>
+        </section>
+
+        <section id="screen-end" class="screen center-screen end-screen" aria-labelledby="end-title" hidden>
+          <p class="win-banner">★ Golden finish ★</p>
+          <p id="end-kicker" class="kicker">Full time</p>
+          <h2 id="end-title">You win!</h2>
+          <p id="end-reason" class="lead">Most goals in 90 seconds.</p>
+          <div class="end-stats">
+            <div>
+              <span>Final score</span>
+              <strong id="end-score">0 – 0</strong>
+            </div>
+            <div>
+              <span>Points</span>
+              <strong id="end-points">0</strong>
+            </div>
+            <div>
+              <span>Best streak</span>
+              <strong id="end-streak">x0</strong>
+            </div>
+          </div>
+          <p id="end-detail" class="end-detail">Shots: 0.</p>
+          <div class="center-actions">
+            <button id="restart-btn" class="button button-primary button-large" type="button">New Match</button>
+          </div>
+          <p class="key-note">Press Space or click New Match.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Striker Rush · 90 seconds · no network, no account, just the match.</p>
+      </footer>
+
+      <div id="status" class="sr-only" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
