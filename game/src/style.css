@@ -1,0 +1,96 @@
+/* Striker Rush — all styling. Dark stadium frame, bright pitch, big readable HUD. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #10151c;
+  color: #f1f3f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#app { max-width: 1020px; margin: 0 auto; padding: 16px 20px 28px; }
+.site-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; margin-bottom: 12px;
+}
+.eyebrow {
+  margin: 0 0 4px; color: #ffd43b; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+h1 { margin: 0; font-size: 40px; line-height: 1; }
+.tagline { margin: 6px 0 0; color: #adb5bd; font-size: 15px; }
+.best-chip {
+  background: #212529; border: 1px solid #343a40; border-radius: 999px;
+  padding: 8px 14px; font-size: 14px; color: #adb5bd;
+}
+.best-chip strong { color: #ffd43b; margin-left: 6px; font-size: 18px; }
+.hud[hidden] { display: none; }
+.hud {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch;
+  margin-bottom: 12px;
+}
+.hud-stat {
+  flex: 1; min-width: 110px; background: #212529; border: 1px solid #343a40;
+  border-radius: 12px; padding: 10px 14px;
+}
+.hud-label { display: block; font-size: 12px; color: #adb5bd; text-transform: uppercase; letter-spacing: 0.08em; }
+.hud-stat strong { font-size: 26px; line-height: 1.2; }
+.hud-score strong { color: #ffd43b; }
+.hud-time.is-danger strong { color: #ff6b6b; }
+.hud-streak strong { color: #69db7c; }
+.screen { background: #1a1f27; border: 1px solid #343a40; border-radius: 16px; padding: 20px; }
+.screen[hidden] { display: none; }
+.start-copy h2, .center-screen h2 { margin: 4px 0 8px; font-size: 30px; }
+.kicker { margin: 0; color: #ffd43b; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+.lead { color: #ced4da; font-size: 16px; line-height: 1.5; max-width: 640px; }
+.lead-strong { color: #ffd43b; font-weight: 800; letter-spacing: 0.06em; }
+.button {
+  border: 0; border-radius: 999px; padding: 12px 22px; font-size: 16px;
+  font-weight: 700; cursor: pointer; background: #495057; color: #fff;
+}
+.button-primary { background: #1971c2; }
+.button-primary:hover { background: #1864ab; }
+.button-large { padding: 14px 30px; font-size: 18px; }
+.button-secondary { background: #2b8a3c; }
+.button-ghost { background: transparent; border: 1px solid #495057; color: #ced4da; }
+.button:disabled { opacity: 0.45; cursor: default; }
+.key-note { color: #868e96; font-size: 13px; }
+.how-to { margin-top: 20px; border-top: 1px solid #343a40; padding-top: 16px; }
+.how-to h2 { font-size: 22px; margin: 2px 0 10px; }
+.rules-list { margin: 0; padding-left: 22px; line-height: 1.65; color: #ced4da; }
+.rules-list strong { color: #fff; }
+.twist-strip {
+  margin-top: 14px; background: #2b2110; border: 1px solid #ffd43b;
+  border-radius: 10px; padding: 10px 14px; font-size: 15px;
+}
+.twist-strip strong { color: #ffd43b; }
+.play-wrap { position: relative; }
+canvas {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  background: #2f9e44; touch-action: none; cursor: crosshair;
+}
+.play-controls { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.play-hint { color: #adb5bd; font-size: 14px; margin: 0; }
+.center-screen { text-align: center; }
+.end-screen {
+  border: 2px solid #ffd43b;
+  box-shadow: 0 0 48px rgba(255, 212, 59, 0.28), inset 0 0 60px rgba(255, 212, 59, 0.08);
+}
+.end-screen h2 { color: #ffd43b; }
+.win-banner {
+  margin: 0 0 4px; color: #ffd43b; font-weight: 800; font-size: 15px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.center-screen .lead { margin-left: auto; margin-right: auto; }
+.center-actions { display: flex; gap: 12px; justify-content: center; margin: 18px 0 8px; flex-wrap: wrap; }
+.end-stats { display: flex; gap: 12px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+.end-stats > div {
+  background: #212529; border: 1px solid #343a40; border-radius: 12px;
+  padding: 12px 20px; min-width: 120px;
+}
+.end-stats span { display: block; font-size: 12px; color: #adb5bd; text-transform: uppercase; letter-spacing: 0.08em; }
+.end-stats strong { font-size: 28px; color: #ffd43b; }
+.end-detail { color: #ced4da; }
+.site-footer { margin-top: 14px; color: #868e96; font-size: 13px; text-align: center; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
